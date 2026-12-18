@@ -1,0 +1,23 @@
+flowchart LR
+  accTitle: Safe HDD recovery decision flow
+  accDescr: A source disk is checked read-only. Physical symptoms lead to stopping or imaging with ddrescue. A stable disk is still imaged before logical recovery. Recovery tools work only with the image.
+
+  classDef source fill:#90caf9,stroke:#1565c0,color:#0d47a1
+  classDef check fill:#81c784,stroke:#2e7d32,color:#1b5e20
+  classDef decision fill:#ffcc80,stroke:#ef6c00,color:#bf360c
+  classDef danger fill:#ef9a9a,stroke:#c62828,color:#7f0000
+  classDef image fill:#b39ddb,stroke:#5e35b1,color:#311b92
+  classDef recovery fill:#80deea,stroke:#00838f,color:#004d40
+
+  Source["Исходный HDD"]:::source
+  Triage["Read-only triage"]:::check
+  Alert{"Есть физические ошибки или диск нестабилен?"}:::decision
+  Stop["Остановить питание и обратиться в лабораторию"]:::danger
+  Image["Создать образ GNU ddrescue"]:::image
+  Recover["TestDisk / PhotoRec / DMDE только на образе"]:::recovery
+
+  Source --> Triage
+  Triage --> Alert
+  Alert -->|Да: щелчки, I/O errors, отключения| Stop
+  Alert -->|Нет или неясно| Image
+  Image --> Recover
