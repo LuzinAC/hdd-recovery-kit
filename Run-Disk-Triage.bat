@@ -2,9 +2,12 @@
 setlocal EnableExtensions
 set "ROOT=%~dp0"
 
-where pwsh >nul 2>nul
+set "PS_EXE=pwsh.exe"
+where "%PS_EXE%" >nul 2>nul
+if errorlevel 1 set "PS_EXE=powershell.exe"
+where "%PS_EXE%" >nul 2>nul
 if errorlevel 1 (
-  echo PowerShell 7 ^(pwsh^) is required. Install it from https://aka.ms/powershell.
+  echo Windows PowerShell was not found.
   pause
   exit /b 1
 )
@@ -19,7 +22,7 @@ echo.
 set /p "CHOICE=Choose 1, 2, or 3: "
 
 if "%CHOICE%"=="1" (
-  pwsh -NoProfile -ExecutionPolicy Bypass -File "%ROOT%scripts\Invoke-DiskTriage.ps1" -Mode List
+  "%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -File "%ROOT%scripts\Invoke-DiskTriage.ps1" -Mode List
   pause
   exit /b %errorlevel%
 )
@@ -33,5 +36,5 @@ if not defined MODE (
 )
 
 set /p "DISK=Enter the Disk Number shown by the list: "
-pwsh -NoProfile -ExecutionPolicy Bypass -File "%ROOT%scripts\Invoke-DiskTriage.ps1" -Mode %MODE% -DiskNumber %DISK%
+"%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -File "%ROOT%scripts\Invoke-DiskTriage.ps1" -Mode %MODE% -DiskNumber %DISK%
 pause
