@@ -1,0 +1,10 @@
+# Never commit source-disk evidence or recovered private data
+*.img
+*.dd
+*.raw
+*.map
+*.log
+*.smartctl.txt
+recovered/
+evidence/
+.env
